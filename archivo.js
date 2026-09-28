@@ -15,8 +15,17 @@ function cargarArchivo() {
                         <td>${p.nombre}<br><small>${p.celular}</small></td>
                         <td>${p.medida} - ${p.textos}</td>
                         <td>
-                            ${p.linkPdf ? `<a href="${p.linkPdf}" target="_blank">PDF</a>` : ''}
-                            ${p.linkRotulo ? `<a href="${p.linkRotulo}" target="_blank">Rótulo</a>` : ''}
+                            ${p.linkPdf ? `
+                            <div class="grupo-botones">
+                                <a href="${p.linkPdf}" target="_blank">👁️ PDF</a>
+                                <button onclick="imprimirDocumento('${p.linkPdf}')" class="btn-imprimir">🖨️ Imprimir</button>
+                            </div>` : ''}
+                            
+                            ${p.linkRotulo ? `
+                            <div class="grupo-botones">
+                                <a href="${p.linkRotulo}" target="_blank">👁️ Rótulo</a>
+                                <button onclick="imprimirDocumento('${p.linkRotulo}')" class="btn-imprimir">🖨️ Imprimir</button>
+                            </div>` : ''}
                         </td>
                     </tr>
                 `;
@@ -30,6 +39,15 @@ function filtrarArchivo() {
     for (let fila of filas) {
         fila.style.display = fila.innerText.toLowerCase().includes(input) ? "" : "none";
     }
+}
+
+// NUEVA FUNCIÓN PARA IMPRIMIR DIRECTO
+function imprimirDocumento(url) {
+    // Abre el PDF en una pestaña nueva e invoca la ventana de impresión
+    let ventanaImpresion = window.open(url, '_blank');
+    ventanaImpresion.addEventListener('load', function() {
+        ventanaImpresion.print();
+    });
 }
 
 cargarArchivo();

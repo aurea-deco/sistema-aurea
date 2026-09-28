@@ -112,21 +112,44 @@
             background-color: #f8f9fa;
         }
 
-        /* Formato para los links de PDF y Rótulo */
+        /* Formato para los links de PDF y Rótulo y Botones de Imprimir */
+        .grupo-botones {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+
         td a {
             text-decoration: none;
             background: #e2e8f0;
             color: #2b6cb0;
-            padding: 5px 10px;
+            padding: 6px 10px;
             border-radius: 4px;
             font-weight: bold;
             font-size: 11px;
-            margin-right: 5px;
             display: inline-block;
         }
 
         td a:hover {
             background: #cbd5e0;
+        }
+
+        .btn-imprimir {
+            background: #10b981; /* Verde moderno */
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 11px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            transition: background 0.2s;
+        }
+
+        .btn-imprimir:hover {
+            background: #059669;
         }
     </style>
 </head>
