@@ -1,0 +1,130 @@
+/* ============================================================
+   ÁUREA UI v1 — capa visual profesional (no toca la lógica)
+   Se carga DESPUÉS de estilos.css y de los estilos de cada página.
+   ============================================================ */
+:root{
+  --au-ease: cubic-bezier(.22,.8,.3,1);
+  --au-sombra-sm: 0 2px 6px rgba(26,26,26,.06), 0 8px 20px rgba(26,26,26,.05);
+  --au-sombra-md: 0 4px 10px rgba(26,26,26,.08), 0 18px 40px rgba(26,26,26,.10);
+}
+html{ scroll-behavior:smooth; -webkit-tap-highlight-color:transparent; }
+body{
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(212,175,55,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(140,86,66,.08), transparent 60%),
+    var(--bg-natural);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  animation: au-fade .45s var(--au-ease) both;
+}
+body.au-saliendo{ opacity:0; transform:translateY(-6px); transition:.18s ease; }
+@keyframes au-fade{ from{opacity:0} to{opacity:1} }
+@keyframes au-rise{ from{opacity:0; transform:translateY(18px) scale(.985)} to{opacity:1; transform:none} }
+
+/* ---------- Barra superior (inyectada por aurea-ui.js) ---------- */
+.au-nav{
+  position:sticky; top:0; z-index:1000;
+  display:flex; align-items:center; gap:14px;
+  padding:10px 22px;
+  background:rgba(26,26,26,.92);
+  backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid rgba(212,175,55,.35);
+  box-shadow:0 6px 24px rgba(0,0,0,.18);
+}
+.au-nav::after{ content:""; position:absolute; left:0; bottom:-1px; height:2px; width:100%;
+  background:linear-gradient(90deg,transparent,var(--dorado),var(--oxido),transparent);
+  background-size:200% 100%; animation:au-brillo 6s linear infinite; opacity:.8; }
+@keyframes au-brillo{ to{ background-position:-200% 0 } }
+.au-nav a.au-marca{ display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; font-weight:800; letter-spacing:2px; font-size:13px; text-transform:uppercase; }
+.au-nav a.au-marca img{ height:34px; width:auto; transition:transform .4s var(--au-ease); }
+.au-nav a.au-marca:hover img{ transform:rotate(-6deg) scale(1.08); }
+.au-nav .au-titulo{ color:var(--dorado); font-weight:700; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding-left:14px; border-left:1px solid rgba(255,255,255,.2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.au-nav .au-espacio{ flex:1; }
+.au-nav .au-links{ display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
+.au-nav .au-links::-webkit-scrollbar{ display:none; }
+.au-nav .au-links a{ color:#d9d4c7; text-decoration:none; font-size:12px; font-weight:600; padding:7px 11px; border-radius:8px; white-space:nowrap; transition:.25s var(--au-ease); }
+.au-nav .au-links a:hover{ background:rgba(212,175,55,.16); color:#fff; }
+.au-nav .au-links a.activo{ background:var(--dorado); color:var(--antracita); font-weight:800; }
+.au-estado{ display:flex; align-items:center; gap:7px; font-size:11px; font-weight:700; color:#bbb; letter-spacing:.5px; white-space:nowrap; }
+.au-estado i{ width:9px; height:9px; border-radius:50%; background:#3ddc84; box-shadow:0 0 0 0 rgba(61,220,132,.6); animation:au-pulso 2s infinite; }
+.au-estado.off i{ background:#ff5a5f; animation:none; }
+@keyframes au-pulso{ 70%{ box-shadow:0 0 0 8px rgba(61,220,132,0) } 100%{ box-shadow:0 0 0 0 rgba(61,220,132,0) } }
+/* El encabezado viejo (solo logo) queda reemplazado por la barra nueva */
+body.au-con-nav .header-sistema{ display:none !important; }
+
+/* ---------- Títulos ---------- */
+h2{ position:relative; padding-bottom:14px; }
+h2::after{ content:""; display:block; width:64px; height:3px; margin:12px auto 0; border-radius:3px;
+  background:linear-gradient(90deg,var(--dorado),var(--oxido)); animation:au-linea .8s var(--au-ease) both .2s; transform-origin:center; }
+@keyframes au-linea{ from{ transform:scaleX(0) } to{ transform:scaleX(1) } }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta-aurea,.tarjeta-stock{
+  border-radius:14px;
+  box-shadow:var(--au-sombra-sm);
+  transition:transform .35s var(--au-ease), box-shadow .35s var(--au-ease), border-color .3s;
+}
+.tarjeta-aurea:hover,.tarjeta-stock:hover{ transform:translateY(-4px); box-shadow:var(--au-sombra-md); }
+.au-reveal{ animation:au-rise .6s var(--au-ease) backwards; animation-delay:var(--au-d,0ms); }
+
+/* ---------- Botones ---------- */
+.btn-aurea,button{ position:relative; overflow:hidden; letter-spacing:.4px; }
+.btn-aurea{ border-radius:10px; background:linear-gradient(135deg,#e2bf48,var(--dorado) 55%,#c19a22); }
+.btn-aurea:hover{ background:linear-gradient(135deg,#a0654f,var(--oxido)); box-shadow:0 8px 20px rgba(140,86,66,.35); }
+.au-ripple{ position:absolute; border-radius:50%; background:rgba(255,255,255,.45); transform:scale(0); animation:au-onda .6s ease-out forwards; pointer-events:none; }
+@keyframes au-onda{ to{ transform:scale(4); opacity:0 } }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{ outline:3px solid rgba(212,175,55,.55); outline-offset:2px; }
+
+/* ---------- Campos de formulario ---------- */
+input[type=text],input[type=number],input[type=email],input[type=tel],input[type=date],input[type=search],select,textarea{
+  transition:border-color .25s, box-shadow .25s, background .25s;
+}
+input[type=text]:focus,input[type=number]:focus,input[type=email]:focus,input[type=tel]:focus,input[type=date]:focus,input[type=search]:focus,select:focus,textarea:focus{
+  border-color:var(--dorado) !important; box-shadow:0 0 0 4px rgba(212,175,55,.18); outline:none;
+}
+
+/* ---------- Tablas ---------- */
+.aurea-table{ border-radius:14px; box-shadow:var(--au-sombra-md); }
+.aurea-table tr{ transition:background .2s; }
+.aurea-table tbody tr:hover td{ background:#fbf6e9; }
+
+/* ---------- Avisos (toast) ---------- */
+.toast-aurea{ border-radius:12px !important; backdrop-filter:blur(8px); box-shadow:0 12px 34px rgba(0,0,0,.25) !important; }
+
+/* ---------- Barra de scroll ---------- */
+*{ scrollbar-width:thin; scrollbar-color:#c9b27a transparent; }
+::-webkit-scrollbar{ width:10px; height:10px }
+::-webkit-scrollbar-thumb{ background:#c9b27a; border-radius:10px; border:2px solid transparent; background-clip:content-box }
+::-webkit-scrollbar-thumb:hover{ background:var(--oxido); background-clip:content-box }
+
+/* ---------- Banner de instalación ---------- */
+.au-instalar{ position:fixed; right:18px; bottom:18px; z-index:1500; display:none; align-items:center; gap:12px;
+  background:var(--antracita); color:#fff; padding:12px 14px 12px 16px; border-radius:14px; box-shadow:var(--au-sombra-md); border:1px solid rgba(212,175,55,.45);
+  font-size:13px; font-weight:600; animation:au-rise .5s var(--au-ease) both; }
+.au-instalar.visible{ display:flex; }
+.au-instalar button{ background:var(--dorado); color:var(--antracita); border:none; border-radius:8px; padding:8px 14px; font-weight:800; cursor:pointer; }
+.au-instalar .au-x{ background:transparent; color:#aaa; padding:4px 8px; font-size:16px; }
+
+/* ---------- Celulares ---------- */
+@media (max-width:720px){
+  .au-nav{ padding:8px 12px; gap:8px; }
+  .au-nav .au-titulo{ display:none; }
+  .au-nav a.au-marca span{ display:none; }
+  .au-estado span{ display:none; }
+  h2{ font-size:20px; padding:0 12px 12px; }
+  .aurea-table{ display:block; overflow-x:auto; }
+  .tarjeta-aurea:hover,.tarjeta-stock:hover{ transform:none; }
+  button,.btn-aurea{ white-space:normal; min-width:0; padding-left:10px; padding-right:10px; font-size:12px; line-height:1.25; word-break:break-word; }
+}
+
+/* ---------- Respeta quien prefiere menos movimiento ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+
+/* ---------- Impresión: nada de esto sale en papel ---------- */
+@media print{
+  .au-nav,.au-instalar,.au-ripple{ display:none !important; }
+  body{ background:#fff !important; animation:none !important; }
+  .au-reveal{ animation:none !important; }
+}

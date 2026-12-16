@@ -1,12 +1,15 @@
 const urlAppsScript = "https://script.google.com/macros/s/AKfycbxC4Q2rPVwBMbdBdEhQVCIjPm_YxPucKJ6eS0fcKL1we734KNuCusPWzWnydWcyyP4Nyw/exec"; 
+let pedidosHistorial = []; // Memoria global para que no se rompan los textos
 
 function cargarArchivo() {
     fetch(`${urlAppsScript}?hoja=Historico`)
         .then(res => res.json())
         .then(data => {
+            pedidosHistorial = data.reverse(); // Guardamos todo acá
             const tbody = document.getElementById("cuerpo-archivo");
             tbody.innerHTML = "";
-            data.reverse().forEach(p => { 
+            
+            pedidosHistorial.forEach(p => { 
                 tbody.innerHTML += `
                     <tr>
                         <td><b>${p.id}</b></td>
@@ -14,7 +17,7 @@ function cargarArchivo() {
                         <td>${p.nombre}<br><small>${p.celular}</small></td>
                         <td>
                             ${p.medida} - ${p.textos} <br><br>
-                            <button onclick="imprimirFicha('${p.id}', '${new Date(p.fecha).toLocaleDateString()}', '${p.nombre}', '${p.celular}', '${p.medida}', '${p.textos}')" class="btn-ficha">🖨️ Imprimir Ficha</button>
+                            <button onclick="imprimirFicha('${p.id}')" class="btn-ficha">🖨️ Imprimir Ficha</button>
                         </td>
                         <td>
                             ${p.linkPdf ? `<a href="${p.linkPdf}" target="_blank">PDF</a>` : ''}
@@ -34,47 +37,32 @@ function filtrarArchivo() {
     }
 }
 
-// NUEVA FUNCIÓN: Arma una ficha limpia y la imprime
-function imprimirFicha(id, fecha, nombre, celular, medida, textos) {
-    // Creamos una ventana nueva temporal para la impresión
-    let ventana = window.open('', '_blank', 'width=600,height=400');
+// NUEVA FUNCIÓN: Inyecta la ficha con diseño completo y llama a la impresora
+function imprimirFicha(idPedido) {
+    let p = pedidosHistorial.find(pedido => pedido.id === idPedido);
     
-    // Le inyectamos el HTML de la ficha
-    ventana.document.write(`
-        <html>
-        <head>
-            <title>Ficha de Pedido ${id}</title>
-            <style>
-                body { font-family: 'Arial', sans-serif; padding: 20px; color: #000; }
-                .ficha { border: 2px solid #000; padding: 20px; max-width: 400px; margin: 0 auto; }
-                .header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
-                .header h2 { margin: 0; }
-                .dato { margin-bottom: 10px; font-size: 14px; }
-                .label { font-weight: bold; }
-            </style>
-        </head>
-        <body>
-            <div class="ficha">
-                <div class="header">
+    if(p) {
+        document.getElementById('zona-impresion').innerHTML = `
+            <div class="ficha-papel">
+                <div class="ficha-header">
                     <h2>ÁUREA DECO</h2>
-                    <p>Ficha de Pedido</p>
+                    <span>Ficha de Pedido Detallada</span>
                 </div>
-                <div class="dato"><span class="label">ID de Pedido:</span> ${id}</div>
-                <div class="dato"><span class="label">Fecha de Archivo:</span> ${fecha}</div>
-                <div class="dato"><span class="label">Cliente:</span> ${nombre}</div>
-                <div class="dato"><span class="label">Celular:</span> ${celular}</div>
-                <hr>
-                <div class="dato"><span class="label">Medidas:</span> ${medida}</div>
-                <div class="dato"><span class="label">Textos/Detalle:</span> ${textos}</div>
+                <div class="ficha-body">
+                    <p><strong>ID de Pedido:</strong> <b>${p.id}</b></p>
+                    <p><strong>Fecha:</strong> ${new Date(p.fecha).toLocaleDateString()}</p>
+                    <p><strong>Cliente:</strong> ${p.nombre}</p>
+                    <p><strong>Celular:</strong> ${p.celular}</p>
+                    
+                    <div class="separador"></div>
+                    
+                    <p><strong>Medidas:</strong> ${p.medida}</p>
+                    <p><strong>Textos/Detalle:</strong> ${p.textos}</p>
+                </div>
             </div>
-            <script>
-                // Dispara la impresión automáticamente
-                window.onload = function() { window.print(); window.close(); }
-            </script>
-        </body>
-        </html>
-    `);
-    ventana.document.close();
+        `;
+        window.print();
+    }
 }
 
 cargarArchivo();

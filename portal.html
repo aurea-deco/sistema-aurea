@@ -8,122 +8,105 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="estilos.css">
     <link rel="icon" type="image/png" href="favicon.png">
-    <style>
-        .grid-portal {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        .btn-portal {
-            background: white;
-            border-radius: 12px;
-            padding: 30px 20px;
-            text-decoration: none;
-            color: var(--antracita);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            border-top: 6px solid var(--dorado);
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .btn-portal:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
-            background-color: #fffdf9;
-        }
-
-        .btn-portal h3 {
-            margin: 15px 0 8px 0;
-            font-size: 18px;
-            font-weight: 800;
-        }
-
-        .btn-portal p {
-            margin: 0;
-            color: #777;
-            font-size: 13px;
-            font-weight: 600;
-            line-height: 1.4;
-        }
-
-        .icon-btn {
-            font-size: 40px;
-        }
+        <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a1a1a">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="stylesheet" href="aurea-ui.css">
+<style>
+    .hero{position:relative;overflow:hidden;margin-bottom:0;background:linear-gradient(135deg,#111 0%,#1a1a1a 45%,#2a1d17 100%);color:#fff;padding:34px 22px 44px;text-align:center;border-bottom:4px solid var(--oxido)}
+    .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;animation:flota 14s ease-in-out infinite}
+    .hero::before{width:360px;height:360px;background:var(--dorado);top:-160px;left:-80px}
+    .hero::after{width:300px;height:300px;background:var(--oxido);bottom:-170px;right:-60px;animation-delay:-7s}
+    @keyframes flota{50%{transform:translate(50px,30px) scale(1.15)}}
+    .hero img{position:relative;height:84px;width:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));animation:au-rise .8s var(--au-ease) both}
+    .hero h1{position:relative;margin:14px 0 4px;font-size:clamp(20px,4vw,30px);font-weight:800;letter-spacing:3px;text-transform:uppercase;animation:au-rise .8s var(--au-ease) both .1s}
+    .hero p{position:relative;margin:0;color:#cdbd93;font-size:13px;font-weight:600;letter-spacing:1px;animation:au-rise .8s var(--au-ease) both .2s}
+    .reloj{position:relative;display:inline-flex;gap:10px;align-items:center;margin-top:18px;padding:7px 16px;border:1px solid rgba(212,175,55,.4);border-radius:30px;font-size:12px;font-weight:700;letter-spacing:1px;background:rgba(255,255,255,.05);animation:au-rise .8s var(--au-ease) both .3s}
+    .wrap{max-width:1120px;margin:0 auto 50px;padding:0 20px;position:relative}
+    .seccion{margin:34px 0 14px;font-size:11px;font-weight:800;letter-spacing:3px;color:var(--oxido);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+    .seccion::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(140,86,66,.45),transparent)}
+    .grid-portal{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:16px}
+    .btn-portal{--c:var(--dorado);position:relative;display:flex;gap:13px;align-items:center;padding:18px 16px;background:#fff;border-radius:16px;text-decoration:none;color:var(--antracita);box-shadow:var(--au-sombra-sm);border:1px solid #eee;overflow:hidden;transition:transform .35s var(--au-ease),box-shadow .35s var(--au-ease),border-color .3s}
+    .btn-portal::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c);transition:width .35s var(--au-ease)}
+    .btn-portal::after{content:"→";position:absolute;right:14px;top:50%;transform:translate(-8px,-50%);opacity:0;color:var(--c);font-weight:800;font-size:20px;transition:.35s var(--au-ease)}
+    .btn-portal:hover{transform:translateY(-6px);box-shadow:var(--au-sombra-md);border-color:var(--c)}
+    .btn-portal:hover::before{width:9px}
+    .btn-portal:hover::after{opacity:1;transform:translate(0,-50%)}
+    .ico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);transition:transform .4s var(--au-ease),background .3s}
+    .btn-portal:hover .ico{transform:rotate(-8deg) scale(1.1);background:var(--c);color:#fff}
+    .ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .btn-portal h3{margin:0 0 3px;font-size:14px;overflow-wrap:anywhere;font-weight:800;letter-spacing:.5px}
+    .btn-portal p{margin:0;color:#777;font-size:12px;font-weight:600;line-height:1.4}
+    .paso{font-size:10px;font-weight:800;color:var(--c);letter-spacing:1px}
+    .pie{text-align:center;color:#aaa;font-size:11px;font-weight:600;letter-spacing:1px;padding:0 0 30px}
+    @media(max-width:720px){.hero{padding:24px 16px 56px}.hero img{height:64px}.grid-portal{grid-template-columns:1fr}}
     </style>
 </head>
 
 <body>
-    <div class="header-sistema">
-        <img src="logo aurea.png" alt="Áurea Deco" style="max-height: 80px; width: auto; object-fit: contain;">
-    </div>
+    <header class="hero">
+        <img src="logo aurea.png" alt="Áurea Deco">
+        <h1>Portal Áurea Deco</h1>
+        <p>Sistema de pedidos de cartelería</p>
+        <div class="reloj"><span id="saludo"></span><span>·</span><span id="reloj"></span></div>
+    </header>
+    <main class="wrap">
+        <div class="seccion">Flujo del pedido</div>
+        <div class="grid-portal">
+            <a href="index.html" class="btn-portal" style="--c:#333333">
+                <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+                <span><span class="paso">PASO 1</span><h3>Entrada</h3><p>Ingreso y edición de pedidos</p></span>
+            </a>
+            <a href="disenador.html" class="btn-portal" style="--c:#0d6efd">
+                <span class="ico"><svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.5 3-4 3h-2a2 2 0 0 0-1.4 3.4c.6.7.4 1.6-.2 2.2-.7.6-1.5 1.4-2.4 1.4Z"/></svg></span>
+                <span><span class="paso">PASO 2</span><h3>Diseño</h3><p>PDF y DXF</p></span>
+            </a>
+            <a href="pendientes.html" class="btn-portal" style="--c:#198754">
+                <span class="ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l1.9-5.5A8.4 8.4 0 1 1 21 11.5Z"/><path d="m9 11 2 2 4-4"/></svg></span>
+                <span><span class="paso">PASO 3</span><h3>Confirmaciones</h3><p>WhatsApp y PDF</p></span>
+            </a>
+            <a href="taller.html" class="btn-portal" style="--c:#dc3545">
+                <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></span>
+                <span><span class="paso">PASO 4</span><h3>Fábrica</h3><p>Producción, pintura y armado</p></span>
+            </a>
+            <a href="despacho.html" class="btn-portal" style="--c:#0dcaf0">
+                <span class="ico"><svg viewBox="0 0 24 24"><path d="m7.5 4.3 9 5.2"/><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+                <span><span class="paso">PASO 5</span><h3>Despacho</h3><p>Mi Correo y envíos</p></span>
+            </a>
+        </div>
+        <div class="seccion">Gestión y control</div>
+        <div class="grid-portal">
+            <a href="stock.html" class="btn-portal" style="--c:#8c5642">
+                <span class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9Z"/></svg></span>
+                <span><span class="paso">GESTIÓN</span><h3>Insumos</h3><p>Chapas, insumos y embalaje</p></span>
+            </a>
+            <a href="tablero.html" class="btn-portal" style="--c:#6f42c1">
+                <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+                <span><span class="paso">GESTIÓN</span><h3>Monitor</h3><p>Estado general de planta</p></span>
+            </a>
+            <a href="archivo.html" class="btn-portal" style="--c:#6c757d">
+                <span class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span>
+                <span><span class="paso">GESTIÓN</span><h3>Archivo</h3><p>Historial de pedidos entregados</p></span>
+            </a>
+            <a href="facturacion.html" class="btn-portal" style="--c:#17a2b8">
+                <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 1 .7V2l-1 .7-3-2-3 2-3-2-3 2Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+                <span><span class="paso">GESTIÓN</span><h3>Facturación</h3><p>Datos listos para ARCA</p></span>
+            </a>
+        </div>
+    </main>
+    <div class="pie">ÁUREA DECO · SISTEMA INTERNO</div>
+    <script>
+    (function(){
+        function t(){var d=new Date(),h=d.getHours();
+            document.getElementById('saludo').textContent=h<6?'Buenas noches':h<13?'Buen día':h<20?'Buenas tardes':'Buenas noches';
+            document.getElementById('reloj').textContent=d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})+' · '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});}
+        t();setInterval(t,15000);
+    })();
+    </script>
 
-    <div class="grid-portal">
-        <a href="index.html" class="btn-portal" style="border-top-color: #333;">
-            <span class="icon-btn">📝</span>
-            <h3>1. ENTRADA</h3>
-            <p>Ingreso y edición de pedidos</p>
-        </a>
-        <a href="disenador.html" class="btn-portal" style="border-top-color: #007bff;">
-            <span class="icon-btn">🎨</span>
-            <h3>2. DISEÑO</h3>
-            <p>PDF & DXF</p>
-        </a>
-        <a href="pendientes.html" class="btn-portal" style="border-top-color: #28a745;">
-            <span class="icon-btn">💬</span>
-            <h3>3. CONFIRMACIONES</h3>
-            <p>WhatsApp y PDF</p>
-        </a>
-        <a href="taller.html" class="btn-portal" style="border-top-color: #dc3545;">
-            <span class="icon-btn">⚙️</span>
-            <h3>4. FÁBRICA</h3>
-            <p>Producción, Pintura y Armado</p>
-        </a>
-        <a href="despacho.html" class="btn-portal" style="border-top-color: #17a2b8;">
-            <span class="icon-btn">📦</span>
-            <h3>5. DESPACHO</h3>
-            <p>Mi Correo y Envíos</p>
-        </a>
-        <a href="stock.html" class="btn-portal" style="border-top-color: #8c5642;">
-            <span class="icon-btn">🛠️</span>
-            <h3>INSUMOS</h3>
-            <p>Chapas, Insumos y Embalaje</p>
-        </a>
-
-        <a href="tablero.html" class="btn-portal" style="border-top-color: #6f42c1;">
-            <span class="icon-btn">📊</span>
-            <h3>MONITOR</h3>
-            <p>Estado general de planta</p>
-        </a>
-        <a href="archivo.html"
-            style="text-decoration: none; color: inherit; display: block; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); background: white; transition: transform 0.2s; max-width: 250px;">
-            <div style="background: #6c757d; height: 10px; width: 100%;"></div>
-        
-            <div style="padding: 20px; text-align: center;">
-                <div style="font-size: 40px; margin-bottom: 10px;">📁</div>
-                <h3 style="margin: 0 0 5px 0; font-family: 'Montserrat', sans-serif; color: #333; font-size: 18px;">ARCHIVO</h3>
-                <p style="margin: 0; font-size: 13px; color: #666; font-family: 'Montserrat', sans-serif;">Historial de pedidos
-                    entregados</p>
-            </div>
-        </a>
-        <a href="facturacion.html"
-            style="text-decoration: none; color: inherit; display: block; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); background: white; transition: transform 0.2s; max-width: 250px;">
-            <div style="background: #17a2b8; height: 10px; width: 100%;"></div>
-            <div style="padding: 20px; text-align: center;">
-                <div style="font-size: 40px; margin-bottom: 10px;">🧾</div>
-                <h3 style="margin: 0 0 5px 0; font-family: 'Montserrat', sans-serif; color: #333; font-size: 18px;">FACTURACIÓN
-                </h3>
-                <p style="margin: 0; font-size: 13px; color: #666; font-family: 'Montserrat', sans-serif;">Datos listos para
-                    ARCA</p>
-            </div>
-        </a>
-    </div>
+    <script src="aurea-ui.js"></script>
 </body>
 
 </html>
