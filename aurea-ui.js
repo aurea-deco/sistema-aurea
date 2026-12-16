@@ -6,7 +6,7 @@
   var MODULOS = [
     ['index.html', 'Entrada'], ['disenador.html', 'Diseño'], ['pendientes.html', 'Confirmaciones'],
     ['taller.html', 'Fábrica'], ['despacho.html', 'Despacho'], ['stock.html', 'Insumos'],
-    ['tablero.html', 'Monitor'], ['archivo.html', 'Archivo'], ['facturacion.html', 'Facturación']
+    ['tablero.html', 'Monitor'], ['archivo.html', 'Archivo'], ['historial.html', 'Historial'], ['facturacion.html', 'Facturación']
   ];
 
   function crearNav() {
