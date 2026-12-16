@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingresar - Áurea Deco</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a1a1a">
+    <link rel="stylesheet" href="aurea-ui.css">
+    <script src="auth.js"></script>
+    <style>
+        body{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#111,#1a1a1a 45%,#2a1d17);background-attachment:fixed;padding:20px;box-sizing:border-box}
+        .tarjeta-login{width:100%;max-width:400px;background:rgba(255,255,255,.97);border-radius:22px;padding:28px 24px 24px;box-shadow:0 30px 80px rgba(0,0,0,.5);text-align:center;animation:au-rise .7s var(--au-ease) both;border-top:5px solid var(--dorado)}
+        .tarjeta-login img.logo{height:74px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+        .tarjeta-login h1{font-size:15px;letter-spacing:3px;margin:12px 0 2px;text-transform:uppercase}
+        .tarjeta-login .sub{color:#888;font-size:12px;font-weight:600;margin:0 0 20px}
+        #personas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
+        .persona{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:2px solid #eee;border-radius:16px;padding:12px 14px;min-width:92px;cursor:pointer;font:inherit;transition:.25s var(--au-ease)}
+        .persona .avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--antracita);color:var(--dorado);font-weight:800;font-size:20px;transition:.25s}
+        .persona .nom{font-weight:700;font-size:13px}
+        .persona:hover{transform:translateY(-3px);border-color:var(--dorado)}
+        .persona.sel{border-color:var(--dorado);background:#fbf6e9}.persona.sel .avatar{background:var(--dorado);color:var(--antracita);transform:scale(1.08)}
+        #panel-pin{display:none;margin-top:14px}#panel-pin.visible{display:block;animation:au-rise .4s var(--au-ease) both}
+        #panel-pin.error{animation:sacudir .4s}
+        @keyframes sacudir{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+        #quien{font-size:13px;font-weight:700;color:#555;margin:0 0 10px}
+        #puntos{display:flex;gap:12px;justify-content:center;margin:6px 0 14px;min-height:16px}
+        #puntos i{width:14px;height:14px;border-radius:50%;border:2px solid #cdbd93;transition:.15s}#puntos i.lleno{background:var(--oxido);border-color:var(--oxido);transform:scale(1.1)}
+        #teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+        .tecla{padding:16px 0;font:inherit;font-size:20px;font-weight:700;border:none;border-radius:14px;background:#f3f0e6;color:var(--antracita);cursor:pointer;transition:.12s}
+        .tecla:active{transform:scale(.94);background:#e6dfc9}
+        .tecla.ok{background:linear-gradient(135deg,#e2bf48,var(--dorado));font-size:14px;letter-spacing:.5px;text-transform:uppercase}
+        .tecla:disabled{opacity:.5}
+        .msg{min-height:20px;margin-top:12px;font-size:13px;font-weight:700;color:#c0392b}.msg.ok{color:#198754}
+        .cargando{color:#888;font-size:13px;font-weight:600}
+    </style>
+</head>
+<body>
+    <div class="tarjeta-login">
+        <img class="logo" src="logo aurea.png" alt="Áurea Deco">
+        <h1>Áurea Deco</h1>
+        <p class="sub">Sistema de pedidos · Ingreso</p>
+        <div id="personas"></div>
+        <div id="panel-pin">
+            <p id="quien"></p>
+            <div id="puntos"></div>
+            <div id="teclado"></div>
+        </div>
+        <div id="msg" class="msg"></div>
+    </div>
+    <script src="login.js"></script>
+</body>
+</html>

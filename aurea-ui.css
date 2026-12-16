@@ -122,9 +122,27 @@ input[type=text]:focus,input[type=number]:focus,input[type=email]:focus,input[ty
   *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
 
+/* ---------- Usuario y permisos ---------- */
+html[data-rol="produccion"] .solo-admin{ display:none !important; }
+.au-chip{ display:flex; align-items:center; gap:8px; background:rgba(255,255,255,.08); border:1px solid rgba(212,175,55,.45); color:#fff; border-radius:30px; padding:4px 12px 4px 4px; cursor:pointer; font-weight:700; font-size:12px; transition:.25s var(--au-ease); }
+.au-chip:hover{ background:rgba(212,175,55,.2); }
+.au-ini{ width:26px; height:26px; border-radius:50%; background:var(--dorado); color:var(--antracita); display:grid; place-items:center; font-weight:800; font-size:13px; }
+.au-chip-portal{ position:absolute; top:14px; right:16px; z-index:2; }
+.au-aviso{ background:#fff3cd; color:#7a5b00; text-align:center; font-weight:700; font-size:13px; padding:10px; border-bottom:2px solid #ffc107; animation:au-rise .4s var(--au-ease) both; }
+.au-modal-fondo{ position:fixed; inset:0; z-index:3000; background:rgba(0,0,0,.55); backdrop-filter:blur(3px); display:grid; place-items:center; padding:16px; animation:au-fade .2s both; }
+.au-modal{ width:100%; max-width:360px; background:#fff; border-radius:18px; padding:22px; box-shadow:0 30px 70px rgba(0,0,0,.4); border-top:5px solid var(--dorado); animation:au-rise .35s var(--au-ease) both; }
+.au-modal h3{ margin:0 0 2px; letter-spacing:1px; text-transform:uppercase; }
+.au-modal .au-sub{ margin:0 0 14px; color:#888; font-size:12px; font-weight:600; }
+.au-modal label{ display:block; font-size:11px; font-weight:700; letter-spacing:.5px; color:#666; margin-top:10px; text-transform:uppercase; }
+.au-modal input{ width:100%; box-sizing:border-box; margin-top:4px; padding:11px 12px; border:2px solid #e3dccb; border-radius:10px; font:inherit; font-size:16px; letter-spacing:4px; }
+.au-msg{ min-height:18px; margin-top:10px; font-size:12px; font-weight:700; color:#c0392b; } .au-msg.ok{ color:#198754; }
+.au-fila{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; } .au-fila .btn-aurea{ flex:1; }
+.au-sec{ background:#f3f0e6; color:#333; border:none; border-radius:10px; padding:10px 14px; font-weight:700; cursor:pointer; }
+@media (max-width:720px){ .au-chip .au-nom{ display:none; } .au-chip{ padding:4px; } }
+
 /* ---------- Impresión: nada de esto sale en papel ---------- */
 @media print{
-  .au-nav,.au-instalar,.au-ripple{ display:none !important; }
+  .au-nav,.au-instalar,.au-ripple,.au-modal-fondo,.au-chip-portal{ display:none !important; }
   body{ background:#fff !important; animation:none !important; }
   .au-reveal{ animation:none !important; }
 }

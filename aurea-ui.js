@@ -13,15 +13,17 @@
     if (SIN_NAV.indexOf(pagina) !== -1 || document.querySelector('.au-nav')) return;
     var nav = document.createElement('nav');
     nav.className = 'au-nav';
-    var links = MODULOS.map(function (m) {
+    var A = window.AUREA_AUTH;
+    var links = MODULOS.filter(function (m) { return !A || A.puede(m[0]); }).map(function (m) {
       return '<a href="' + m[0] + '"' + (m[0] === pagina ? ' class="activo"' : '') + '>' + m[1] + '</a>';
     }).join('');
     nav.innerHTML =
       '<a class="au-marca" href="portal.html" title="Volver al portal"><img src="logo aurea.png" alt=""><span>Áurea</span></a>' +
       '<div class="au-links">' + links + '</div><div class="au-espacio"></div>' +
-      '<div class="au-estado" id="au-estado"><i></i><span>En línea</span></div>';
+      '<div class="au-estado" id="au-estado"><i></i><span>En línea</span></div><div class="au-user" id="au-user"></div>';
     document.body.insertBefore(nav, document.body.firstChild);
     document.body.classList.add('au-con-nav');
+    if (A) A.montarChip(document.getElementById('au-user'));
   }
 
   function estadoConexion() {
